@@ -5,8 +5,14 @@ import os
 
 LINE = "I reheated my tea twice while your typing dots blinked for six minutes; the version you deleted liked me more than you do."
 
+MAX_CHARS = 140
+
 
 def main():
+    # Guard: the entry must be a single line of at most 140 characters.
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be a single line"
+    assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, over {MAX_CHARS}"
+
     out_dir = "/output"
     out_path = os.path.join(out_dir, "entry.txt")
 
